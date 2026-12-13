@@ -137,7 +137,8 @@ static void *sampler_thread(void *arg) {
     return NULL;
 }
 
-static int io_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb) {
+static int io_read(resmgr_context_t *ctp, io_read_t *msg, RESMGR_OCB_T *ocb_raw) {
+    iofunc_ocb_t *ocb = (iofunc_ocb_t *)ocb_raw;
     int sts;
     if ((sts = iofunc_read_verify(ctp, msg, ocb, NULL)) != EOK) return sts;
     if ((msg->i.xtype & _IO_XTYPE_MASK) != _IO_XTYPE_NONE) return ENOSYS;

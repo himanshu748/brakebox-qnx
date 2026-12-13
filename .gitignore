@@ -1,0 +1,7 @@
+build-qnx/
+qnx/edrd
+qnx/adas_sim
+qnx/ivi_hog
+qnx/cockpit_gw
+qnx/test/test_edr
+*.log

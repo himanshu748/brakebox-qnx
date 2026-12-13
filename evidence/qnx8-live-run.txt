@@ -1,0 +1,88 @@
+c[?7l[2J[0mSeaBIOS (version 1.15.0-1)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+3FF8B2F0+3FECB2F0 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from ROM..
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# ---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+
+# 
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:22
+Startup complete
+QNX brakebox 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+uname -a
+QNX brakebox 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# ls -la /system/brakebox
+total 146
+drwxr-xr-x  2 root root  4096 2026-12-13 10:52 .
+drwxr-xr-x  7 root root  4096 2026-12-13 10:52 ..
+-rwxr-xr-x  1 root root 13840 2026-12-13 10:46 adas_sim
+-rwxr-xr-x  1 root root 14192 2026-12-13 10:46 cockpit_gw
+-rwxr-xr-x  1 root root 24304 2026-12-13 10:46 edrd
+-rwxr-xr-x  1 root root 13824 2026-12-13 10:46 ivi_hog
+# /system/brakebox/edrd /var/edr &
+[1] 421909
+# edrd: attached /dev/edr (SCHED_FIFO 60, 100 Hz SIGEV_PULSE, vault=/var/edr)
+/system/brakebox/adas_sim &
+[2] 585730
+# adas_sim: publishing 100 Hz telemetry to /brakebox_bus (SCHED_FIFO 55)
+/system/brakebox/ivi_hog 4 &
+[3] 589842
+# ivi_hog: spawning 4 SCHED_OTHER prio-10 CPU burners
+/system/brakebox/cockpit_gw 8090 &
+[4] 593940
+# cockpit_gw: listening on :8090 -> /dev/edr
+sleep 2 && cat /dev/edr
+ticks=1354 sealed=0 chain_valid=1 tamper_refused=0 jitter_p50_us=18 jitter_p99_us=1259 jitter_max_us=11091 speed_cmps=2000 accel_mmps2=0 brake_bar_x10=0 aeb=0
+# pidin -F '%a %p %N' | grep -E 'edrd|adas_sim|ivi_hog|cockpit_gw'
+  421909  10r edrd              
+  421909  60f edrd              
+  585730  55f adas_sim          
+  589842  10r ivi_hog           
+  589842  10o ivi_hog           
+  589842  10o ivi_hog           
+  589842  10o ivi_hog           
+  589842  10o ivi_hog           
+  593940  10r cockpit_gw        
+# echo tamper > /dev/edr
+# edrd: SEALED UN R160 event #1 (samples=550, dv=-1631 cm/s, peak=-14500 mm/s^2, crc=0xcbebc46d)
+ls -la /var/edr && cat /dev/edr
+total 50
+drwxr-xr-x   2 root root  4096 2026-12-13 10:53 .
+drwxr-xr-x  11 root root  4096 2026-12-13 10:53 ..
+-r--r--r--   1 root root 17704 2026-12-13 10:53 event-001.edr
+
+
+=== HOST HTTP API VERIFICATION (127.0.0.1:8090 -> QNX cockpit_gw -> /dev/edr) ===
+=== 1. Baseline status (cruise under 4x IVI CPU burners) ===
+GET /api/status -> {"ticks":1773,"dropped":0,"sealed":0,"capturing":0,"tamper_refused":0,"chain_valid":1,"jitter_p50_us":18,"jitter_p99_us":2555,"jitter_max_us":11091,"scenario":0,"ivi_load":4,"speed_cmps":2000,"accel_long_mmps2":0,"accel_lat_mmps2":7,"brake_bar_x10":0,"steer_deg_x10":0,"throttle_pct":24,"aeb_state":0}
+=== 2. Trigger UN R160 impact crash scenario ===
+POST /api/scenario/2 -> {"scenario":2}
+=== 3. Status after UN R160 impact seal ===
+GET /api/status -> {"ticks":2181,"dropped":0,"sealed":1,"capturing":0,"tamper_refused":1,"chain_valid":1,"jitter_p50_us":22,"jitter_p99_us":5627,"jitter_max_us":12738,"scenario":2,"ivi_load":4,"speed_cmps":0,"accel_long_mmps2":0,"accel_lat_mmps2":146,"brake_bar_x10":400,"steer_deg_x10":11,"throttle_pct":0,"aeb_state":0}
+=== 4. Verify CRC32 + SHA-256 hash chain ===
+GET /api/verify -> {"chain_valid":true}
+=== 5. Attempt post-seal tamper (must refuse EROFS) ===
+POST /api/tamper -> {"refused":true,"errno":30}
+=== 6. Final status ===
+GET /api/status -> {"ticks":2203,"dropped":0,"sealed":1,"capturing":0,"tamper_refused":2,"chain_valid":1,"jitter_p50_us":23,"jitter_p99_us":5627,"jitter_max_us":12738,"scenario":2,"ivi_load":4,"speed_cmps":0,"accel_long_mmps2":0,"accel_lat_mmps2":83,"brake_bar_x10":400,"steer_deg_x10":6,"throttle_pct":0,"aeb_state":0}
