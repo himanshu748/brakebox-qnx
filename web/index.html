@@ -135,7 +135,7 @@
         <span class="pill">Automotive &amp; Mobility</span>
       </div>
       <div class="top-actions">
-        <a href="https://youtu.be/FEMgNSO36-U" target="_blank" rel="noopener">1:31 Video</a>
+        <a href="https://youtu.be/YM_bAVTZfZY" target="_blank" rel="noopener">1:30 Video</a>
         <a href="https://github.com/himanshu748/brakebox-qnx/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0</a>
         <a href="https://github.com/himanshu748/brakebox-qnx" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -175,9 +175,9 @@
 
     <div class="grid2">
       <div class="panel">
-        <h3><span>1:31 Public Walkthrough Video</span><span class="pill">YouTube</span></h3>
+        <h3><span>1:30 Public Walkthrough Video</span><span class="pill">YouTube</span></h3>
         <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/FEMgNSO36-U" title="BrakeBox QNX OS 8.0 Walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/YM_bAVTZfZY" title="BrakeBox QNX OS 8.0 Walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       </div>
       <div class="panel">
@@ -384,15 +384,16 @@ $ POST /api/tamper -> {"refused":true,"errno":30}  # EROFS</div>
     </div>
 
     <div class="panel">
-      <h3><span>Feature → Code → Evidence → Video Timestamp</span><span class="pill">1:31 Walkthrough</span></h3>
+      <h3><span>Feature → Code → Evidence → Video Timestamp</span><span class="pill">1:30 Walkthrough</span></h3>
       <table>
         <thead><tr><th>Feature</th><th>Code</th><th>Verified Evidence</th><th>Video</th></tr></thead>
         <tbody>
-          <tr><td><code>/dev/edr</code> resmgr + <code>SCHED_FIFO 60</code></td><td><code>qnx/edrd.c</code></td><td><code>pidin</code>: <code>60f edrd</code>, <code>55f adas_sim</code>, <code>10o ivi_hog ×4</code></td><td><code>0:00–0:15</code></td></tr>
-          <tr><td>100 Hz zero-drop capture under load</td><td><code>qnx/adas_sim.c</code></td><td><code>2,203</code> ticks, <code>0</code> dropped, <code>p50</code> <code>18–23 µs</code></td><td><code>0:15–0:30</code></td></tr>
-          <tr><td>UN R160 impact seal + <code>EROFS</code></td><td><code>qnx/edr_core.c</code></td><td>Event #1: <code>550</code> samples, <code>CRC32 0xcbebc46d</code>, <code>errno 30</code></td><td><code>0:30–0:45</code></td></tr>
-          <tr><td>On-device Forensic Scorer</td><td><code>web/scorer.js</code></td><td>Cruise, AEB near-miss, brake plausibility fault tests</td><td><code>0:45–1:00</code></td></tr>
-          <tr><td>Full QNX 8.0.0 capture &amp; architecture</td><td><code>PROOF.md</code></td><td><code>evidence/qnx8-live-run.txt</code>, <code>17,704 B</code> vault file</td><td><code>1:00–1:31</code></td></tr>
+          <tr><td><code>/dev/edr</code> resmgr + <code>SCHED_FIFO 60</code></td><td><code>qnx/edrd.c</code></td><td><code>pidin</code>: <code>60f edrd</code>, <code>55f adas_sim</code>, <code>10o ivi_hog ×4</code></td><td><code>0:00–0:12</code></td></tr>
+          <tr><td>100 Hz zero-drop capture under load</td><td><code>qnx/adas_sim.c</code></td><td><code>2,203</code> ticks, <code>0</code> dropped, <code>p50</code> <code>18–23 µs</code></td><td><code>0:12–0:24</code></td></tr>
+          <tr><td>UN R160 impact seal + <code>EROFS</code></td><td><code>qnx/edr_core.c</code></td><td>Event #1: <code>550</code> samples, <code>CRC32 0xcbebc46d</code>, <code>errno 30</code></td><td><code>0:24–0:36</code></td></tr>
+          <tr><td>On-device Forensic Scorer</td><td><code>web/scorer.js</code></td><td>Cruise, AEB near-miss, brake plausibility fault tests</td><td><code>0:36–0:46</code></td></tr>
+          <tr><td>Live QNX 8.0.0 guest in QEMU</td><td><code>scripts/run.sh</code></td><td>Boot, <code>uname</code>, <code>pidin</code>, live event seal, vault file</td><td><code>0:46–1:12</code></td></tr>
+          <tr><td>Verification evidence &amp; architecture</td><td><code>PROOF.md</code></td><td><code>evidence/qnx8-live-run.txt</code>, <code>17,704 B</code> vault file</td><td><code>1:12–1:30</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -406,7 +407,7 @@ $ POST /api/tamper -> {"refused":true,"errno":30}  # EROFS</div>
 
 <footer>
   <div class="wrap">
-    BrakeBox · MIT License · QNX Global Hackathon (Automotive &amp; Mobility) · Verified live on QNX OS 8.0.0 (2026-12-13) · <a href="https://github.com/himanshu748/brakebox-qnx" target="_blank" rel="noopener">GitHub</a> · <a href="https://youtu.be/FEMgNSO36-U" target="_blank" rel="noopener">YouTube Walkthrough</a>
+    BrakeBox · MIT License · QNX Global Hackathon (Automotive &amp; Mobility) · Verified live on QNX OS 8.0.0 (2026-12-13) · <a href="https://github.com/himanshu748/brakebox-qnx" target="_blank" rel="noopener">GitHub</a> · <a href="https://youtu.be/YM_bAVTZfZY" target="_blank" rel="noopener">YouTube Walkthrough</a>
   </div>
 </footer>
 
