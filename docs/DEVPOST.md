@@ -6,7 +6,7 @@
 
 - **GitHub Repository (MIT):** https://github.com/himanshu748/brakebox-qnx
 - **Live Showcase & Digital Cockpit:** https://himanshu748.github.io/brakebox-qnx/
-- **Public Walkthrough Video (1:31):** https://youtu.be/FEMgNSO36-U
+- **Public Walkthrough Video (1:30):** https://youtu.be/YM_bAVTZfZY
 - **Verbatim QNX OS 8.0.0 Live Capture:** `evidence/qnx8-live-run.txt` · `PROOF.md`
 
 ## What It Does
@@ -23,11 +23,12 @@ Modern Software-Defined Vehicles (SDVs) consolidate safety-critical ADAS telemet
 
 | Feature | Code | Verified QNX OS 8.0.0 Evidence (`2026-12-13`) | Video |
 | --- | --- | --- | --- |
-| `/dev/edr` resource manager + `SCHED_FIFO 60` `SIGEV_PULSE` | `qnx/edrd.c` | `QNX brakebox 8.0.0 x86pc x86_64`, `pidin` `60f edrd` / `55f adas_sim` / `10o ivi_hog ×4` | `0:00–0:15` |
-| 100 Hz zero-drop capture under 4× IVI CPU load | `qnx/adas_sim.c`, `qnx/ivi_hog.c` | `2,203` ticks, `0` dropped, `p50` jitter `18–23 µs` (`GET /api/status`) | `0:15–0:30` |
-| Automatic UN R160 impact seal + SHA-256 chain + `EROFS` | `qnx/edr_core.c` | Event `#1`: `550` samples, `Δv -1631 cm/s`, `CRC32 0xcbebc46d`, `chain_valid=true`, `errno 30` (`EROFS`) | `0:30–0:45` |
-| On-device BrakeBox Forensic Scorer | `web/scorer.js` | Cruise baseline, AEB near-miss, brake-pressure vs. decel plausibility fault (`scripts/test-scorer.mjs`) | `0:45–1:00` |
-| Verbatim QNX OS 8.0.0 serial & HTTP capture + Architecture | `evidence/qnx8-live-run.txt`, `PROOF.md` | Full guest boot, `pidin`, `/var/edr/event-001.edr` (`17,704 B`), host API checks | `1:00–1:31` |
+| `/dev/edr` resource manager + `SCHED_FIFO 60` `SIGEV_PULSE` | `qnx/edrd.c` | `QNX brakebox 8.0.0 x86pc x86_64`, `pidin` `60f edrd` / `55f adas_sim` / `10o ivi_hog ×4` | `0:00–0:12` |
+| 100 Hz zero-drop capture under 4× IVI CPU load | `qnx/adas_sim.c`, `qnx/ivi_hog.c` | `2,203` ticks, `0` dropped, `p50` jitter `18–23 µs` (`GET /api/status`) | `0:12–0:24` |
+| Automatic UN R160 impact seal + SHA-256 chain + `EROFS` | `qnx/edr_core.c` | Event `#1`: `550` samples, `Δv -1631 cm/s`, `CRC32 0xcbebc46d`, `chain_valid=true`, `errno 30` (`EROFS`) | `0:24–0:36` |
+| On-device BrakeBox Forensic Scorer | `web/scorer.js` | Cruise baseline, AEB near-miss, brake-pressure vs. decel plausibility fault (`scripts/test-scorer.mjs`) | `0:36–0:46` |
+| Live QNX OS 8.0.0 guest in QEMU | `scripts/run.sh`, `qnx/edrd.c` | Boot, `uname`, process startup, `pidin`, live event seal, `/var/edr/event-001.edr` | `0:46–1:12` |
+| Verbatim QNX OS 8.0.0 serial & HTTP capture + Architecture | `evidence/qnx8-live-run.txt`, `PROOF.md` | Full guest boot, `pidin`, `/var/edr/event-001.edr` (`17,704 B`), host API checks | `1:12–1:30` |
 
 ## Honest Limitations
 

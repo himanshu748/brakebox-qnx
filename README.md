@@ -8,7 +8,7 @@
 - **Mixed-criticality priority isolation:** `edrd` (`60f`, `SCHED_FIFO 60`) + `adas_sim` (`55f`, `SCHED_FIFO 55`) captured **`2,203` ticks with `0` dropped samples** (`p50` jitter `18–23 µs`) while 4× `ivi_hog` (`10o`, `SCHED_OTHER 10`) infotainment CPU burners saturated the guest.
 - **UN R160 freeze-frame sealing:** Automatic severe-deceleration trigger sealed **Event `#1`** (`550` samples covering `-5.0s..+0.5s`, `Δv = -1631 cm/s`, peak `-14,500 mm/s²`, `CRC32 = 0xcbebc46d`) to read-only `/var/edr/event-001.edr` (`17,704` bytes).
 - **Tamper-evident vault:** `GET /api/verify` returned `{"chain_valid":true}` (CRC32 + SHA-256 hash chain); both `echo tamper > /dev/edr` and `POST /api/tamper` were refused with `EROFS` (`errno: 30`, `tamper_refused: 2`).
-- **Public Walkthrough Video (1:31):** https://youtu.be/FEMgNSO36-U
+- **Public Walkthrough Video (1:30):** https://youtu.be/YM_bAVTZfZY
 - **Live Showcase:** https://himanshu748.github.io/brakebox-qnx/
 - Full verbatim serial + HTTP API capture: [`evidence/qnx8-live-run.txt`](evidence/qnx8-live-run.txt) and [`PROOF.md`](PROOF.md).
 
